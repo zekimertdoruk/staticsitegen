@@ -18,4 +18,12 @@ def generate_page(from_path, template_path, dest_path):
                 dest_file.write(full_html)
 
 def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
-    pass
+    for path in os.listdir(dir_path_content):
+        full_path = os.path.join(dir_path_content,path)
+        dest_path = os.path.join(dest_dir_path,path)
+        if os.path.isfile(full_path):
+            if path.split(".")[-1] == "md":
+                dest_html_path = os.path.join(dest_dir_path,path.split(".")[0]+".html")
+                generate_page(full_path,template_path,dest_html_path)
+        else:
+            generate_pages_recursive(full_path,template_path,dest_path)
